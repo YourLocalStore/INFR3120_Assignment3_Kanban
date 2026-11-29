@@ -4,9 +4,9 @@
 .pageContainer, html{
 
   /* In short, define a 60-degree linear gradient, using opacities of 0.5 (50%) */
-  background: linear-gradient(60deg, 
-  rgba(62, 197, 255, 0.5) 33%, 
-  rgba(173, 196, 117, 0.5) 66%,
+  background: linear-gradient(60deg,  
+  rgba(173, 196, 117, 0.5) 33%,
+  rgba(62, 197, 255, 0.5) 66%,
    rgba(255, 81, 814, 0.5) 99%
   ), 
 
