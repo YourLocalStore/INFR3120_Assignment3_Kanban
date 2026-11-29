@@ -6,7 +6,7 @@ This web application is designed so that you can create your own Kanban board!
 
 As a quick note, this portfolio is also being deployed on [Render](https://infr3120-assignment3-kanban.onrender.com). 
 
-![Image]()
+![Image](https://github.com/YourLocalStore/INFR3120_Assignment3_Kanban/blob/main/kb_landingpage.png)
 
 ###### * The current Bootstrap version being used in this project is Version 5.3., which may differ in terms of documentation and syntax across all other versions.
 
