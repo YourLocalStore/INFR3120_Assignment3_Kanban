@@ -1,22 +1,35 @@
 <!DOCTYPE html>
 <html>
+    <!-- Importants for all the stylesheets and dependencies from the public folder for front-end design.-->
     <head>
         <link rel='stylesheet' href='/stylesheets/style.css'>
         <link rel='stylesheet' href='/stylesheets/media.css'>
         <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css'>
         <link rel="stylesheet" href="/fontawesome-free-7.3.1-web/css/fontawesome.min.css">
-        <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script> <!-- This is needed, because collapsing menus in Bootstrap require Popper.js, which is handled here. -->
 
         <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- For the media queries in media.css -->
     </head>
     <body>
+        <!-- Header Import -->
         <%- include ../partials/main_nav.ejs %>
+
+        <!-- 
+          In particular, this specific div will attempt to horizontally/vertically center all the elements contained in it. 
+
+          Compared to other elements using "vh-100", the idea is that it should be centered without accounting for the Header and Footer.
+          Thus, a height is calculuted through CSS using the difference of 100% of the original viewport height and the heights of 
+          the Header and Footer (which was determined in the browser's Developer Console)
+        -->
         <main class="container-fluid mt-3 w-100 text-start d-flex justify-content-center align-items-center" style="min-height: calc(100vh - 356px);">
             <div class="row bg-dark rounded w-75">
                 <div class="col-12 col-md-6">
+
+                    <!-- This particular form is to allow the user to log in. -->
                     <div class="form-container pt-3 pb-3 text-white">
 
+                         <!-- This is for the title at the top of the form, using all 12 columns in the grid. -->
                         <div class="row mt-3">
                             <div class="col-12 mt-3 mb-3">
                                 <h1>Register</h1>
@@ -25,20 +38,33 @@
                             </div>
                         </div>                
 
+                        <!-- 
+                            Main form for logging in, which takes in the username/password that is not authenticated 
+                            through Google or Github.
+                        -->                        
                         <form method="post" autocomplete="off">
-                            
+                            <!-- 
+                                This if condition checks whether or not some error has occurred. It checks for a message,
+                                and if the user has not authenticated properly, it will reflect in the card. 
+                            -->                            
                             <% if(message.length > 0 && !authFlag) {%>
                                 <div class="alert alert-danger">
                                     <%= message %>
                                 </div>
+                            <!-- 
+                                This message actually may or may not do something. However it will when taking a look at 
+                                register.ejs. The premise is that when a successful event occurs (e.g., successful registration),
+                                a message will be displayed showing that success. 
+                            -->
                             <% } else if(message.length > 0 && authFlag) { %>
                                  <div class="alert alert-success">
                                     <%= message %>
                                 </div>                               
                             <% } %>
 
+
+                            <!-- Username Form Field -->
                             <div class="form-group col-12 mb-3">
-                                <!--username,password,displayName,email-->
                                 <label for="username">Username</label>
                                 <input type="text"
                                         name="username" 
@@ -47,8 +73,8 @@
                                         required autofocus>
                             </div>
 
+                            <!-- Password Form Field -->
                             <div class="form-group col-12 mb-3">
-                                <!--username,password,displayName,email-->
                                 <label for="password">Password</label>
                                 <input type="password"
                                         name="password" 
@@ -57,8 +83,8 @@
                                         required>
                             </div>
 
+                            <!-- Email Form Field -->
                             <div class="form-group col-12 mb-3">
-                                <!--username,password,displayName,email-->
                                 <label for="email">Email Address</label>
                                 <input type="email"
                                         name="email" 
@@ -67,8 +93,8 @@
                                         required autofocus>
                             </div>
                             
+                            <!-- Display Name Form Field -->
                             <div class="form-group col-12 mb-3">
-                                <!--username,password,displayName,email-->
                                 <label for="displayName">Display Name</label>
                                 <input type="text"
                                         name="displayName" 
@@ -77,6 +103,7 @@
                                         required>
                             </div>                            
 
+                            <!-- Button to help post the data in order to register.-->
                             <div class="form-group col-12 mb-3">
                                 <input type="submit" class="btn btn-custom blueBtn w-100"
                                         value="Register">                             
@@ -85,12 +112,20 @@
 
                         <hr>
 
+                        <!-- 
+                            This is a separate form which allows the user to authenticate through Google.
+                            The /auth/google route is passed into the Passport.js dependency for authentication.
+                        -->                        
                         <form action="/auth/google" method="GET">
                             <button type="submit" class="btn btn-custom googleBtn w-100 mb-3"> 
                                 <i class="fa-brands fa-google me-3"></i>Register with Google
                             </button>
                         </form>  
 
+                        <!-- 
+                            This is a separate form which allows the user to authenticate through GitHub.
+                            The /auth/github route is passed into the Passport.js dependency for authentication.
+                        -->                        
                         <form action="/auth/github" method="GET">
                             <button type="submit" class="btn btn-custom googleBtn w-100 mb-3"> 
                                 <i class="fa-brands fa-github me-3"></i>Register with Github
@@ -98,22 +133,27 @@
                         </form>
                         
                     </div>
+
+                    <!-- Extra option which tells the user to redirect themselves to the login page to sign in. -->
                     <p class="text-end mb-0 text-white">Already have an account?</p>
                     <a href="/login">
                         <p class="text-end">Sign In</p>
                     </a>                       
                 </div>            
-                
+
+                <!-- 
+                    This specific div is used as a way to add an image besides the form fields. 
+                    It uses a linear gradient to supply a non-repeating image in the card itself.
+                -->
                 <div class="col-12 col-md-6 rounded" 
                     style="background: linear-gradient(to left, black, transparent 50%), 
                             url('/images/register.png') no-repeat; 
                             background-position: center; 
                             background-size: cover;">
                 </div>
-
             </div>
-
         </main>
+    <!-- Footer Import -->
     <%- include ../partials/footer.ejs %>
     </body> 
 </html>

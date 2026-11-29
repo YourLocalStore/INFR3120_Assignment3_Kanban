@@ -1,7 +1,7 @@
 let mongoose = require('mongoose')
 let kanbanModel = mongoose.Schema({
 
-    // https://stackoverflow.com/questions/53729465
+    // Slight reference used in order to build a boardOwner key, referring to the specific collection we want to use (https://stackoverflow.com/questions/53729465)
     boardOwner: {
         type:   mongoose.Schema.Types.ObjectId,
         ref:    "User",

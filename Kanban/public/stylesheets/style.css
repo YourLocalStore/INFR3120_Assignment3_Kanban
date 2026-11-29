@@ -2,13 +2,14 @@ body {
   font-family: "Inter";
   font-size:14px;
   zoom: 1.1;
-  margin-bottom: 250px;
+  margin-bottom: 250px; /* This is particularly because adding many cards in a column would cause the fixed-bottom footer to cover them. 250px is an approximate height for the footer. */
 }
 
 a {
   color: #00B7FF;
 }
 
+/* These are custom buttons to override Bootstrap's main color schemes for buttons (e.g., btn-primary, btn-dark, btn-warning, etc..) */
 .btn.blueBtn.btn-custom{
   --bs-btn-color: white;
   --bs-btn-bg: #3ec5ff

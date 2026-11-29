@@ -1,103 +1,156 @@
+
+<!-- This creates a Bootstrap navbar with a dark (black) color style. -->
 <nav class="navbar navbar-expand navbar-dark bg-dark">
-    <a class="navbar-brand ms-3" href="/">
+    <a class="navbar-brand ms-3" href="/"> <!-- The navbar brand gives space at the start of the navbar for icons, images, text, etc.. -->
         <img src="/images/kb_logo.png">
     </a>
+
+    <!-- 
+        Everything in the navbar will need to be in a container, which is Bootstrap's main way of holding content. 
+        "container-fluid" uses its own flex-adjacent capabilities to make it as smooth as possible when resizing.
+     -->
     <div class="container-fluid">
+
+        <!-- 
+            The main content of the navbar, which includes a directory to the pages that the user can access. 
+            This will be the main navbar that larger screen sizes can see. A collapsible menu for smaller ones is documented below.
+         -->
         <ul class="mainNav navbar-nav mb-1 fs-6 gap-2 me-auto">
+
+            <!-- Home Page -->
             <li class="nav-item">
                 <a class="nav-link" href="/">Home</a>
             </li>
+
+            <!-- Board Page -->
             <li class="nav-item">
                 <a class="nav-link" href="/boards">Board</a>
             </li>
 
+            <!-- About Page -->
             <li class="nav-item">
                 <a class="nav-link" href="/about">About</a>
             </li>
 
+            <!-- Contact Page -->
             <li class="nav-item">
                 <a class="nav-link" href="/contactus">Contact</a>
             </li>
         </ul>
         
+        <!-- 
+            Past the MD breakpoint (see media.css), this collapsible navigation bar will not show up. 
+            This is for when the user has a small enough screen size, that, the content within the navbar
+            becomes too much and ends up overflowing out of the screen.
+         -->
         <div class="mdBreakpointNav collapse navbar-collapse">
             <ul class=" navbar-nav">
+
+                <!-- We first have to define 'dropdown', which tells the navbar that we want to create a dropdown menu -->
                 <li class="nav-item dropdown">
+
+                    <!-- This button created from Bootstrap tells this specific element alone is the one initiating the dropdown event after it fires. -->
                     <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown">
                         <i class="fa-solid fa-bars"></i>
                     </button>
 
+                    <!-- This will be the content that is encapsulated in the dropdown menu. It is given Bootstrap's dark-theming -->
                     <ul class="dropdown-menu dropdown-menu-dark">
+
+                        <!-- Home Page -->
                         <li class="nav-item">
                             <a class="nav-link" 
                                 href="/">Home</a>
                         </li>  
-
+                        
+                        <!-- Board Page -->
                         <li class="nav-item">
                             <a class="nav-link" 
                                 href="/boards">Board</a>
                         </li>
 
+                        <!-- About  Page -->
                         <li class="nav-item">
                             <a class="nav-link" 
                                 href="/about">About</a>
                         </li>
 
+                        <!-- Contact Page -->
                         <li class="nav-item">
                             <a class="nav-link" 
                                 href="/contactus">Contact</a>
                         </li>   
-
                     </ul>
-
                 </li>                       
             </ul>
         </div>
 
+        <!-- This will be the navbar shown after the MD breakpoint. This is for all the larger screens. -->
         <ul class="navbar-nav ms-auto me-3">
-            <% if(typeof displayName == "string" && displayName){ %>
 
+            <!-- 
+                For this specific condition, we want to show the user's display name when they have logged in. 
+                Not only that, we can also define it to also act as a dropdown menu for extra capabilities (i.e., logging out).
+                The same process for creating a dropdown menu is used here, using the 'collapse navbar-collapse' Bootstrap class.
+            -->
+            <% if(typeof displayName == "string" && displayName){ %>
                 <div class="collapse navbar-collapse">
                     <ul class=" navbar-nav">
                         <li class="nav-item dropdown">
                             <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown">
                                 <i class="fas fa-md fa-user"></i> Welcome, <%= displayName %>
                             </button>
+
+                            <!-- 
+                                This is the only option the user can select for the dropdown menu. 
+                                It is to log the user out of their account.
+                             -->
                             <ul class="dropdown-menu dropdown-menu-dark">
                                 <li class="nav-item">
                                     <a class="nav-link" 
                                         href="/logout" 
-                                        onclick="return confirm('Are you sure you want to log out?')">Log Out</a>
+                                        onclick="return confirm('Are you sure you want to log out?')">Log Out</a> <!-- We must invoke a return because onclick will otherwise assume its true no matter the option and delete it. -->
                                 </li>                                
                             </ul>
                         </li>                       
                     </ul>
                 </div>
 
+            <!-- When we have a visitor not logged in, we should display a 'Log In' and 'Register' option. -->
             <% } else { %>
+
+                <!-- Log in Page -->
                 <li class="nav-item">
                     <a class="nav-link" href="/login">Log In</a>
                 </li>
                 
+                <!-- Register Page -->
                 <li class="nav-item">
                     <a class="nav-link" href="/register">Register</a>
                 </li>               
             <% } %>        
         </ul>
 
+        <!-- 
+            These are extra buttons in the navbar to give the user an option to navigate to a Linkedin/Github page. 
+            It is nested as an extra navigation bar, because we are giving more navigation options to the user, and gives more control
+            as to where it will be located on the parent navbar.
+        -->
         <ul class="socialsNav social-col navbar-nav mb-1 fs-6 gap-2">
+
+            <!-- Github Page -->
             <li class="nav-item">
                 <a href="https://github.com/YourLocalStore">
                     <i class="fa-brands fa-github fa-xl"></i> 
                 </a>
             </li>
 
+            <!-- Linkedin Page -->
             <li class="nav-item">
                 <a href="https://ca.linkedin.com/in/joshua-tuibuen-436338351">
                     <i class="fa-brands fa-linkedin fa-xl"></i>
                 </a>
             </li>
         </ul>
-
     </div>
 </nav>

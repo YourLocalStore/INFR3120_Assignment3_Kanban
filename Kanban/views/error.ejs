@@ -1,3 +1,22 @@
-<h1><%= message %></h1>
-<h2><%= error.status %></h2>
-<pre><%= error.stack %></pre>
+<!-- Importants for all the stylesheets and dependencies from the public folder for front-end design.-->
+<head>
+    <link rel='stylesheet' href='/stylesheets/style.css'>
+    <link rel='stylesheet' href='/stylesheets/media.css'>
+    <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css'>
+    <link rel="stylesheet" href="/fontawesome-free-7.3.1-web/css/fontawesome.min.css">
+    <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script> <!-- This is needed, because collapsing menus in Bootstrap require Popper.js, which is handled here. -->
+
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- For the media queries used in media.css -->
+</head>
+
+<!-- Main Nav Import -->
+<%- include partials/main_nav.ejs %>
+<div class="container-fluid ms-4 mt-4">
+    <h1><%= message %></h1>
+    <h2><%= error.status %></h2>
+    <pre><%= error.stack %></pre>
+</div>
+
+<!-- Footer Import -->
+<%- include partials/footer.ejs %>

@@ -1,7 +1,6 @@
 let mongoose = require('mongoose');
 let passportLocalMongoose = require('passport-local-mongoose').default;
 let mongooseFindOrCreate = require("mongoose-findorcreate")
-const MissingPasswordError = require('passport-local-mongoose/dist/lib/errors');
 
 let User = mongoose.Schema({
     /*
@@ -33,6 +32,8 @@ let User = mongoose.Schema({
         trim: true,
         required: "Display Name Required"      
     },
+
+    // Google ID to differentiate between Google and Github Users
     googleId: {
         type: String,
 
@@ -43,6 +44,8 @@ let User = mongoose.Schema({
         */
         sparse: true
     },
+
+    // Github ID to differentiate between Google and Github Users
     githubId: {
         type: String,
         sparse: true
@@ -52,11 +55,7 @@ let User = mongoose.Schema({
     Collection: "user"
 });
 
-let options = () => {
-    MissingPasswordError: "Missing/Wrong Password!"
-    return MissingPasswordError
-}
-User.plugin(passportLocalMongoose)
-User.plugin(options)
+// Each plugin needs to be added separately. Multiple plugin imports in one line is not possible. 
+User.plugin(passportLocalMongoose) 
 User.plugin(mongooseFindOrCreate)
-module.exports = mongoose.model("User", User)
+module.exports = mongoose.model("User", User) // Export the mongoose schema

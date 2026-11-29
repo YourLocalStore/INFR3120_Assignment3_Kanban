@@ -1,44 +1,57 @@
 <!DOCTYPE html>
 <html>
 
-<head>
-    <link rel='stylesheet' href='/stylesheets/style.css'>
-    <link rel='stylesheet' href='/stylesheets/media.css'>
-    <link rel='stylesheet' href='/stylesheets/index_style.css'>
-    <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css'>
-    <link rel="stylesheet" href="/fontawesome-free-7.3.1-web/css/fontawesome.min.css">
-    <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Importants for all the stylesheets and dependencies from the public folder for front-end design.-->
+    <head>
+        <link rel='stylesheet' href='/stylesheets/style.css'>
+        <link rel='stylesheet' href='/stylesheets/media.css'>
+        <link rel='stylesheet' href='/stylesheets/index_style.css'> <!-- This particular stylesheet is the gradient used for the landing page, which is used here. -->
+        <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css'>
+        <link rel="stylesheet" href="/fontawesome-free-7.3.1-web/css/fontawesome.min.css">
+        <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script> <!-- This is needed, because collapsing menus in Bootstrap require Popper.js, which is handled here. -->
 
-    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<%- include ../partials/main_nav.ejs %>
-<body>
-    <div class="container-fluid ms-5 mt-5 vh-100 text-white">
-        <div class="row">
-            <div class="col-md-6 mt-3">
-                <h1 class="mb-3" style="font-weight:900"><%= title %></h1>
-                <hr>
+        <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- For the media queries in media.css -->
+    </head>
 
-                <form class="form" method="post">
-                    <div class="form-group w-75">
-                        <label for="boardNameTextField">Board Name</label>
-                        <input type="text" 
-                                class="form-control mt-2" id="boardNameTextField"
-                                placeholder="Enter the board name..." 
-                                name="kTitle" 
-                                value="<%= boardName %>" 
-                                required> 
-                    </div>
+    <body>
+        <%- include ../partials/main_nav.ejs %>
 
-                    <button class="btn btn-custom redBtn mt-4" type="submit">Submit</button>
-                    <a href="/boards" class="btn btn-custom greenBtn mt-4">Go Back!</a>
-                </form>
+        <!-- 
+            Everything in the navbar will need to be in a container, which is Bootstrap's main way of holding content. 
+            "container-fluid" uses its own flex-adjacent capabilities to make it as smooth as possible when resizing.
 
+            It uses a particular argument, "vh-100", which tells this container to be used for 100% of the viewport's height. It's particularly helpful since fixed-bottom footers
+            may cover content up whent they become too large. 
+        --> 
+        <div class="container-fluid ms-5 mt-5 vh-100 text-white">
+            <div class="row">
+                <div class="col-md-6 mt-3">
+                    <h1 class="mb-3" style="font-weight:900"><%= title %></h1>
+                    <hr>
+
+                    <!-- This form is for editing the board name of the user's created Kanban board. -->
+                    <form class="form" method="post">
+                        <div class="form-group w-75">
+                            <label for="boardNameTextField">Board Name</label>
+
+                            <!-- kTitle will be used for the req.body property in Express. -->
+                            <input type="text" 
+                                    class="form-control mt-2" id="boardNameTextField"
+                                    placeholder="Enter the board name..." 
+                                    name="kTitle" 
+                                    value="<%= boardName %>" 
+                                    required> 
+                        </div>
+
+                        <!-- Buttons to either submit the data (POST with JSON data), and going back to the boards page. -->
+                        <button class="btn btn-custom redBtn mt-4" type="submit">Submit</button>
+                        <a href="/boards" class="btn btn-custom greenBtn mt-4">Go Back!</a>
+                    </form>
+
+                </div>
             </div>
         </div>
-    </div>
-</body>
-<%- include ../partials/footer.ejs %>
-
+        <%- include ../partials/footer.ejs %>
+    </body>
 </html>
